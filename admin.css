@@ -1,0 +1,229 @@
+
+
+
+:root {
+  --color-dark: #000;       /* Black */
+  --color-light: #555;      /* Mid gray */
+  --color-base: #fff;       /* White background */
+  --color-red: #000;        /* Black for buttons */
+  --color-red-dark: #222;   /* Darker black/gray on hover */
+  --color-footer-bg: #000;  /* Black footer */
+}
+
+/* Base */
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+  font-family: "Helvetica Neue", Arial, sans-serif; 
+}
+body { 
+  background-color: var(--color-base); 
+  color: var(--color-dark); 
+  line-height: 1.6; 
+}
+
+/* Header */
+header { 
+  background-color: var(--color-base); 
+  padding: 12px 20px; 
+  position: sticky; 
+  top: 0; 
+  z-index: 100; 
+  border-bottom: 1px solid #ddd; 
+}
+header .container { 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between; 
+  flex-wrap: wrap; 
+}
+.logo { 
+  font-weight: 700; 
+  font-size: 1.6rem; 
+  letter-spacing: 1px; 
+}
+nav ul { 
+  display: flex; 
+  list-style: none; 
+  gap: 24px; 
+}
+nav ul li a { 
+  text-decoration: none; 
+  color: var(--color-dark); 
+  font-weight: 500; 
+  transition: color 0.3s; 
+}
+nav ul li a:hover { 
+  color: var(--color-light); 
+}
+.hamburger { 
+  display: none; 
+  font-size: 1.6rem; 
+  cursor: pointer; 
+}
+
+/* Admin Login */
+.admin-login { 
+  max-width: 400px; 
+  margin: 50px auto; 
+  text-align: center; 
+}
+.admin-login input { 
+  width: 100%; 
+  padding: 10px; 
+  margin: 10px 0; 
+  border-radius: 6px; 
+  border: 1px solid #ccc; 
+}
+.admin-login button { 
+  padding: 10px 20px; 
+  background: var(--color-red); 
+  color: #fff; 
+  border: none; 
+  border-radius: 6px; 
+  cursor: pointer; 
+  transition: background 0.3s; 
+}
+.admin-login button:hover { 
+  background: var(--color-red-dark); 
+}
+
+/* Admin Dashboard */
+.admin-dashboard { 
+  max-width: 1000px; 
+  margin: 20px auto; 
+  padding: 0 20px; 
+}
+.admin-dashboard form { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 10px; 
+  margin-bottom: 30px; 
+}
+.admin-dashboard input, 
+.admin-dashboard textarea { 
+  padding: 8px; 
+  border: 1px solid #ccc; 
+  border-radius: 6px; 
+}
+.admin-dashboard button { 
+  padding: 10px; 
+  background: var(--color-red); 
+  color: #fff; 
+  border: none; 
+  border-radius: 6px; 
+  cursor: pointer; 
+  transition: background 0.3s; 
+}
+.admin-dashboard button:hover { 
+  background: var(--color-red-dark); 
+}
+
+/* Products Grid */
+.products { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+  gap: 20px; 
+}
+.product-card { 
+  border: 1px solid #ddd; 
+  border-radius: 10px; 
+  padding: 15px; 
+  text-align: center; 
+  background-color: var(--color-base); 
+  transition: transform 0.3s ease, box-shadow 0.3s ease; 
+}
+.product-card img { 
+  max-width: 100%; 
+  border-radius: 8px; 
+}
+.product-card h3 { 
+  margin: 12px 0 6px; 
+  font-size: 1.1rem; 
+  font-weight: 600; 
+}
+.product-card p { 
+  font-weight: bold; 
+  margin-bottom: 12px; 
+}
+.product-card button { 
+  padding: 10px 14px; 
+  background: var(--color-red); 
+  color: #fff; 
+  border: none; 
+  border-radius: 6px; 
+  cursor: pointer; 
+  font-size: 0.9rem; 
+  transition: background 0.3s; 
+}
+.product-card button:hover { 
+  background: var(--color-red-dark); 
+}
+.product-card:hover { 
+  transform: translateY(-5px); 
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1); 
+}
+
+/* Footer */
+footer { 
+  background: var(--color-footer-bg); 
+  color: #fff; 
+  padding: 50px 20px 25px; 
+}
+footer .footer-container { 
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: 50px; 
+  justify-content: space-between; 
+}
+footer h4 { 
+  margin-bottom: 12px; 
+  font-weight: 600; 
+}
+footer ul { 
+  list-style: none; 
+}
+footer ul li a { 
+  color: #fff; 
+  text-decoration: none; 
+  display: block; 
+  margin: 6px 0; 
+  font-size: 0.95rem; 
+  transition: color 0.3s; 
+}
+footer ul li a:hover { 
+  color: #aaa; 
+}
+footer .copyright { 
+  margin-top: 25px; 
+  text-align: center; 
+  font-size: 0.85rem; 
+  color: #aaa; 
+}
+
+/* Responsive */
+@media(max-width:768px){
+  nav ul { 
+    display: none; 
+    flex-direction: column; 
+    background: var(--color-base); 
+    position: absolute; 
+    top: 60px; 
+    right: 20px; 
+    padding: 12px; 
+    border: 1px solid #ddd; 
+    border-radius: 6px; 
+    width: 200px; 
+  }
+  nav ul.active { 
+    display: flex; 
+  }
+  .hamburger { 
+    display: block; 
+  }
+  .admin-dashboard form { 
+    gap: 5px; 
+  }
+  
+}
